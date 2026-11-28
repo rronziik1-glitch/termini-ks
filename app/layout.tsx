@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   // Paysera checks that the site is yours by looking for this tag (value from Paysera → project settings).
   ...(process.env.PAYSERA_VERIFY_CODE ? { other: { 'verify-paysera': process.env.PAYSERA_VERIFY_CODE } } : {}),
   appleWebApp: { capable: true, title: 'Termini', statusBarStyle: 'default' },
-  icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/icon-192.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: { url: '/apple-touch-icon.png', sizes: '180x180' } },
 };
 
 export const viewport: Viewport = {

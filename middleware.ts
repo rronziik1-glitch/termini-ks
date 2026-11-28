@@ -56,7 +56,7 @@ export async function middleware(req: NextRequest) {
       return NextResponse.rewrite(url);
     }
     // The page's own photos and the shared template files are served from the same host.
-    const allowed = pathname.startsWith('/p/') || pathname.startsWith('/fg/') || pathname === '/site-password' || /^\/(icon[^/]*|favicon\.ico|robots\.txt)$/.test(pathname);
+    const allowed = pathname.startsWith('/p/') || pathname.startsWith('/fg/') || pathname === '/site-password' || /^\/(icon[^/]*|favicon\.ico|apple-touch-icon\.png|robots\.txt)$/.test(pathname);
     if (!allowed) return NextResponse.redirect(appUrl() + pathname + search, 307);
   }
   return NextResponse.next();
